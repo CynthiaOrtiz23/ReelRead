@@ -1,0 +1,16 @@
+<TextView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/chipItem"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Action"
+    android:textColor="@color/black"
+    android:textSize="11sp"
+    android:textStyle="bold"
+    android:paddingStart="14dp"
+    android:paddingEnd="14dp"
+    android:paddingTop="7dp"
+    android:paddingBottom="7dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_genre_capsule"/>

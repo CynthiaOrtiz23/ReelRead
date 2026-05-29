@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="2dp"
+    android:clickable="true"
+    android:focusable="true"
+    android:background="?attr/selectableItemBackground">
+
+    <TextView
+        android:id="@+id/txtDay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="12sp"
+        android:textStyle="bold"
+        android:textColor="@color/dark_brown"
+        android:gravity="start"
+        android:paddingStart="3dp"
+        android:paddingBottom="3dp" />
+
+    <FrameLayout
+        android:id="@+id/dayBox"
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:background="@drawable/bg_calendar_box">
+
+        <androidx.gridlayout.widget.GridLayout
+            android:id="@+id/gridSlots"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:columnCount="2"
+            app:rowCount="2"
+            xmlns:app="http://schemas.android.com/apk/res-auto">
+
+            <!-- Slot A: top-left (may span full width for 1 entry) -->
+            <FrameLayout
+                android:id="@+id/slotA"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_columnWeight="1"
+                app:layout_rowWeight="1"
+                app:layout_column="0"
+                app:layout_row="0"
+                app:layout_columnSpan="1"
+                app:layout_rowSpan="1">
+                <ImageView
+                    android:id="@+id/imgA"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop" />
+            </FrameLayout>
+
+            <!-- Slot B: top-right -->
+            <FrameLayout
+                android:id="@+id/slotB"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_columnWeight="1"
+                app:layout_rowWeight="1"
+                app:layout_column="1"
+                app:layout_row="0">
+                <ImageView
+                    android:id="@+id/imgB"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop" />
+            </FrameLayout>
+
+            <!-- Slot C: bottom-left -->
+            <FrameLayout
+                android:id="@+id/slotC"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_columnWeight="1"
+                app:layout_rowWeight="1"
+                app:layout_column="0"
+                app:layout_row="1">
+                <ImageView
+                    android:id="@+id/imgC"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop" />
+            </FrameLayout>
+
+            <!-- Slot D: bottom-right (with +N overlay) -->
+            <FrameLayout
+                android:id="@+id/slotD"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_columnWeight="1"
+                app:layout_rowWeight="1"
+                app:layout_column="1"
+                app:layout_row="1">
+                <ImageView
+                    android:id="@+id/imgD"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop" />
+                <FrameLayout
+                    android:id="@+id/overlayMore"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="#BB000000"
+                    android:visibility="gone">
+                    <TextView
+                        android:id="@+id/txtMore"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:textSize="11sp"
+                        android:textStyle="bold"
+                        android:textColor="#FFFFFF" />
+                </FrameLayout>
+            </FrameLayout>
+
+        </androidx.gridlayout.widget.GridLayout>
+
+        <!-- Today highlight border (always on top) -->
+        <View
+            android:id="@+id/todayHighlight"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_calendar_box_today"
+            android:visibility="gone" />
+
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/light_greyish">
+
+    <!-- ═══════════════ HEADER ═══════════════ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@color/dark_brown"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="30dp"
+        android:paddingBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="My Library"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:textColor="@color/cream"
+                android:letterSpacing="-0.01" />
+
+            <ImageView
+                android:id="@+id/btnExport"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/ic_export"
+                android:padding="6dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="Menu"
+                app:tint="@color/cream" />
+
+        </LinearLayout>
+
+
+        <TextView
+            android:id="@+id/txtLibraryCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 entries"
+            android:textSize="12sp"
+            android:textColor="#99F5EFE6"
+            android:letterSpacing="0.04"
+            android:layout_marginTop="2dp" />
+
+        <!-- Search bar -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@color/cream"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:layout_marginTop="14dp">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@android:drawable/ic_menu_search"
+                app:tint="@color/warm_taupe" />
+
+            <EditText
+                android:id="@+id/etSearch"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:hint="Search titles…"
+                android:textSize="14sp"
+                android:textColor="@color/dark_brown"
+                android:textColorHint="@color/warm_taupe"
+                android:background="@null"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:singleLine="true"
+                android:imeOptions="actionSearch"
+                android:inputType="text" />
+
+            <ImageView
+                android:id="@+id/btnClearSearch"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                android:visibility="gone"
+                android:clickable="true"
+                android:focusable="true"
+                app:tint="@color/warm_taupe" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- ═══════════════ TYPE TABS ═══════════════ -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:background="@color/white">
+
+        <LinearLayout
+            android:id="@+id/tabRow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp">
+
+            <!-- All -->
+            <TextView
+                android:id="@+id/tabAll"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="All"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:textColor="@color/cream"
+                android:background="@color/dark_brown"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Books -->
+            <TextView
+                android:id="@+id/tabBooks"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Books"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:textColor="@color/dark_brown"
+                android:background="@color/cream"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Movies -->
+            <TextView
+                android:id="@+id/tabMovies"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Movies"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:textColor="@color/dark_brown"
+                android:background="@color/cream"
+                android:layout_marginEnd="8dp"
+                android:clickable="true"
+                android:focusable="true" />
+
+            <!-- Series -->
+            <TextView
+                android:id="@+id/tabSeries"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:text="Series"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:textColor="@color/dark_brown"
+                android:background="@color/cream"
+                android:clickable="true"
+                android:focusable="true" />
+
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- ═══════════════ FILTER / SORT / VIEW TOGGLE ROW ═══════════════ -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="10dp"
+        android:paddingBottom="10dp"
+        android:background="@color/light_greyish">
+
+        <!-- Sort button -->
+        <LinearLayout
+            android:id="@+id/btnSort"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@color/white"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@android:drawable/ic_menu_sort_by_size"
+                app:tint="@color/dark_brown" />
+
+            <TextView
+                android:id="@+id/txtSortLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Title A–Z"
+                android:textSize="12sp"
+                android:textColor="@color/dark_brown"
+                android:layout_marginStart="6dp" />
+        </LinearLayout>
+
+        <!-- Status filter button -->
+        <LinearLayout
+            android:id="@+id/btnFilterStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="34dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@color/white"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:layout_marginStart="8dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@android:drawable/ic_menu_agenda"
+                app:tint="@color/dark_brown" />
+
+            <TextView
+                android:id="@+id/txtFilterLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="All Status"
+                android:textSize="12sp"
+                android:textColor="@color/dark_brown"
+                android:layout_marginStart="6dp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Grid toggle -->
+        <ImageView
+            android:id="@+id/btnToggleGrid"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:src="@drawable/ic_grid"
+            android:background="@color/white"
+            android:padding="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:tint="@color/dark_brown" />
+
+        <!-- List toggle -->
+        <ImageView
+            android:id="@+id/btnToggleList"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:src="@drawable/ic_list"
+            android:background="@color/dark_brown"
+            android:padding="8dp"
+            android:layout_marginStart="4dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:tint="@color/cream" />
+
+    </LinearLayout>
+
+    <!-- ═══════════════ ACTIVE FILTER CHIPS (shown when filtered) ═══════════════ -->
+    <HorizontalScrollView
+        android:id="@+id/activeFilterScroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none"
+        android:visibility="gone"
+        android:paddingStart="16dp"
+        android:paddingBottom="8dp">
+
+        <LinearLayout
+            android:id="@+id/activeFilterChips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <!-- ═══════════════ RECYCLER VIEW ═══════════════ -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerLibrary"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="80dp"
+        android:clipToPadding="false"
+        android:scrollbars="none" />
+
+    <!-- Empty state -->
+    <LinearLayout
+        android:id="@+id/emptyState"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Nothing here yet"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/dark_brown" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add a book, movie, or series\nusing the + button"
+            android:textSize="13sp"
+            android:textColor="@color/warm_taupe"
+            android:gravity="center"
+            android:lineSpacingMultiplier="1.5"
+            android:layout_marginTop="8dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

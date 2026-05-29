@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@color/cream">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="72dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp">
+
+        <!-- Episode info -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtEpisodeName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Episode Name"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                android:textColor="@color/dark_brown"/>
+
+            <!-- Air date + episode code -->
+            <TextView
+                android:id="@+id/txtEpisodeCode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="S01E01 · Jan 1st 2020"
+                android:textSize="12sp"
+                android:textColor="#888888"
+                android:layout_marginTop="3dp"/>
+
+            <TextView
+                android:id="@+id/txtWatchedDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Watched: Jan 1st 2020"
+                android:textSize="12sp"
+                android:textColor="#7B6FF0"
+                android:layout_marginTop="2dp"
+                android:visibility="gone"/>
+
+        </LinearLayout>
+
+        <!-- Circle checkbox -->
+        <CheckBox
+            android:id="@+id/checkEpisode"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="12dp"/>
+    </LinearLayout>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#1E1E1E"
+        android:layout_marginStart="16dp"/>
+
+</LinearLayout>

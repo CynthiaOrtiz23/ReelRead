@@ -1,0 +1,16 @@
+<resources>
+    <color name="dark_brown">#3E3630</color>
+    <color name="cream">#FCF7DF</color>
+    <color name="warm_taupe">#A79A8A</color>
+    <color name="light_greyish">#F5F1E8</color>
+    <color name="soft_blue">#DDD3C8</color>
+
+    <color name="aplha_dark_brown">#333E3630</color>
+    <color name="aplha_warm_taupe">#33A79A8A</color>
+    <color name="alpha_cream">#33FCF7DF</color>
+
+
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+
+</resources>
